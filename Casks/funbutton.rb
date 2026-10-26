@@ -24,9 +24,10 @@ cask "funbutton" do
   # without the user ever running `xattr -cr`. This does NOT weaken Gatekeeper
   # globally — every other app on the machine stays protected. Remove this
   # postflight once notarized builds ship (see SIGNING.md).
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/FunButton.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/FunButton.app"],
+        writable_paths: ["{{appdir}}/FunButton.app"]
   end
 
   uninstall quit: "ai.funbutton.desktop"
